@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -32,6 +33,7 @@ from src.sat.solve import canonical_sat_config
 PATH4 = REPO_ROOT / "benchmark" / "toy" / "path4.json"
 VALIDATION = REPO_ROOT / "benchmark" / "validation"
 LARGE = REPO_ROOT / "benchmark" / "large"
+FROZEN_RAW_DIR = Path(__file__).resolve().parents[1] / "fixtures" / "sat_raw_frozen"
 
 
 def _row(**overrides) -> dict:
@@ -369,7 +371,9 @@ def test_canonical_memory_contract():
 
 
 def test_cli_writes_four_docs_and_exit_zero(tmp_path):
-    rc = w5_main(["--out-dir", str(tmp_path), "--check-only"])
+    rc = w5_main(
+        ["--out-dir", str(tmp_path), "--check-only", "--raw-dir", str(FROZEN_RAW_DIR)]
+    )
     assert rc == 0
     for name in (
         "24-rq1-final.md",

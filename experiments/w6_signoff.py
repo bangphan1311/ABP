@@ -1054,12 +1054,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Chỉ tính check + exit code, không ghi signoff_report.md.",
     )
+    parser.add_argument(
+        "--raw-dir",
+        type=Path,
+        default=DEFAULT_RAW_DIR,
+        help="Thư mục chứa raw JSON để triage (mặc định results/raw).",
+    )
     args = parser.parse_args(argv)
 
     use_utf8_output()
 
     w5_findings = verify_code_spec_paper_consistency()
-    triage_reports = triage_directory(DEFAULT_RAW_DIR)
+    triage_reports = triage_directory(args.raw_dir)
     w6_findings = collect_w6_findings()
     boxes_issues = open_boxes()
     m3 = evaluate_m3_gate(w5_findings, triage_reports, w6_findings, not boxes_issues)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -37,11 +38,12 @@ from experiments.w6_signoff import (
 )
 from experiments.pilot_common import REPO_ROOT
 from src.sat import order
-from src.sat.triage import DEFAULT_RAW_DIR, triage_directory
+from src.sat.triage import triage_directory
 
 import experiments.w6_signoff as w6
 
 TEST_FILE = "tests/experiments/test_w6_signoff.py"
+FROZEN_RAW_DIR = Path(__file__).resolve().parents[1] / "fixtures" / "sat_raw_frozen"
 
 
 def _broken(findings):
@@ -239,7 +241,7 @@ def test_w1_w6_checkbox_edits_and_evidence_paths():
 def test_m3_gate_pass_clean_repo():
     summary = evaluate_m3_gate(
         verify_code_spec_paper_consistency(),
-        triage_directory(DEFAULT_RAW_DIR),
+        triage_directory(FROZEN_RAW_DIR),
         collect_w6_findings(),
         boxes_ok=True,
     )
@@ -265,7 +267,7 @@ def test_m3_gate_fails_on_component():
     )
     summary = evaluate_m3_gate(
         verify_code_spec_paper_consistency(),
-        triage_directory(DEFAULT_RAW_DIR),
+        triage_directory(FROZEN_RAW_DIR),
         [*collect_w6_findings(), seeded],
         boxes_ok=True,
     )
@@ -276,8 +278,8 @@ def test_m3_gate_fails_on_component():
 
 
 def test_cli_check_only_exit_zero(tmp_path):
-    assert w6_main(["--check-only"]) == 0
-    assert w6_main(["--out", str(tmp_path)]) == 0
+    assert w6_main(["--check-only", "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
+    assert w6_main(["--out", str(tmp_path), "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
     report = tmp_path / "signoff_report.md"
     assert report.is_file()
     text = report.read_text(encoding="utf-8")
@@ -290,7 +292,7 @@ def test_cli_check_only_exit_zero(tmp_path):
 
 def test_cli_check_only_writes_nothing(tmp_path):
     # NFR: ``--check-only`` không ghi file nào.
-    assert w6_main(["--check-only", "--out", str(tmp_path)]) == 0
+    assert w6_main(["--check-only", "--out", str(tmp_path), "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
     assert list(tmp_path.iterdir()) == []
     assert not (tmp_path / "signoff_report.md").exists()
 
@@ -302,15 +304,15 @@ def test_cli_seeded_fail_exit_one(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setattr(w6, "TERM_PATHS", (copy,))
-    assert w6_main(["--check-only"]) == 1
+    assert w6_main(["--check-only", "--raw-dir", str(FROZEN_RAW_DIR)]) == 1
 
 
 def test_cli_out_dir_alias(tmp_path):
     # ``--out`` và ``--out-dir`` là cùng một option (dest="out").
-    assert w6_main(["--out-dir", str(tmp_path)]) == 0
+    assert w6_main(["--out-dir", str(tmp_path), "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
     assert (tmp_path / "signoff_report.md").is_file()
     other = tmp_path / "other"
-    assert w6_main(["--out", str(other)]) == 0
+    assert w6_main(["--out", str(other), "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
     assert (other / "signoff_report.md").is_file()
 
 
@@ -328,7 +330,7 @@ def test_missing_w5_deliverable_fails_audit_and_gate(tmp_path, monkeypatch):
 
     summary = evaluate_m3_gate(
         verify_code_spec_paper_consistency(),
-        triage_directory(DEFAULT_RAW_DIR),
+        triage_directory(FROZEN_RAW_DIR),
         findings,
         boxes_ok=True,
     )
@@ -413,7 +415,7 @@ def test_open_boxes_flags_unverified_x(tmp_path):
 def test_m3_finding_present_in_report(tmp_path):
     summary = evaluate_m3_gate(
         verify_code_spec_paper_consistency(),
-        triage_directory(DEFAULT_RAW_DIR),
+        triage_directory(FROZEN_RAW_DIR),
         collect_w6_findings(),
         boxes_ok=True,
     )
@@ -433,7 +435,7 @@ def test_m3_finding_present_in_report(tmp_path):
     )
     failed_summary = evaluate_m3_gate(
         verify_code_spec_paper_consistency(),
-        triage_directory(DEFAULT_RAW_DIR),
+        triage_directory(FROZEN_RAW_DIR),
         [*collect_w6_findings(), failing],
         boxes_ok=True,
     )
@@ -442,7 +444,7 @@ def test_m3_finding_present_in_report(tmp_path):
     assert failed_finding.status == "fail"
     assert "Sign-off = PASS" not in failed_finding.message
 
-    assert w6_main(["--out", str(tmp_path)]) == 0
+    assert w6_main(["--out", str(tmp_path), "--raw-dir", str(FROZEN_RAW_DIR)]) == 0
     text = (tmp_path / "signoff_report.md").read_text(encoding="utf-8")
     assert "W6-M3" in text
     assert "Finding tổng hợp W6-M3" in text

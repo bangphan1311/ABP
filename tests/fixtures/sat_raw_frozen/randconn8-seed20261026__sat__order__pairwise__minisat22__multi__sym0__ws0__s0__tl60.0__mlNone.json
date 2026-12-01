@@ -1,0 +1,84 @@
+{
+  "run_id": "randconn8-seed20261026__sat__order__pairwise__minisat22__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn8-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "pairwise",
+  "solver": "minisat22",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 1,
+  "ub": 1,
+  "t_encode": 0.0005081999988760799,
+  "t_solve": 0.0010886999953072518,
+  "t_total": 0.002380599995376542,
+  "variables": 56,
+  "clauses": 496,
+  "peak_memory": 21.41796875,
+  "git_tag": "v0.1-contract-118-g531c8a0",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:13:51+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.11951389999012463,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "minisat22",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 7,
+    "7": 8
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "minisat22",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000209,
+        "t_solve": 0.000457,
+        "variables": 56,
+        "clauses": 272
+      },
+      {
+        "k": 2,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.0003,
+        "t_solve": 0.000632,
+        "variables": 56,
+        "clauses": 496
+      }
+    ],
+    "k_best": 1,
+    "k_unsat": 2,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 48,
+      "permutation": 224,
+      "distance": 0
+    }
+  }
+}
