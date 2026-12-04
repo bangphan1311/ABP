@@ -463,3 +463,70 @@ def test_peak_memory_is_none_on_backend_error(monkeypatch):
 
     assert result.status == "ERR"
     assert result.peak_memory is None
+
+
+def test_summarise_result_memory_exhausted():
+    instance = generator.path(4)
+    solution = {0: 2, 1: 4, 2: 1, 3: 3}
+
+    assert summarise_result(instance, 0, 4, None, False, True, memory_exhausted=True) == (
+        "MO",
+        None,
+        3,
+        None,
+        None,
+    )
+    assert summarise_result(instance, 2, 4, solution, False, True, memory_exhausted=True) == (
+        "MO",
+        2,
+        3,
+        None,
+        2,
+    )
+
+
+def test_solve_sat_memory_error_keeps_evidence(monkeypatch):
+    from src.sat import order
+    from src.sat.backend import SatBackend
+
+    # Pha encode trên probe đầu: chưa có incumbent nhưng phải giữ peak_memory và memory_phase.
+    def oom_encode(*args, **kwargs):
+        raise MemoryError("simulated encode OOM")
+
+    with monkeypatch.context() as mp:
+        mp.setattr(order, "build_cnf", oom_encode)
+        res_enc = solve_sat(generator.path(4), Config(method="sat", abp_encoding="order"))
+
+    assert res_enc.status == "MO"
+    assert res_enc.lb is None
+    assert res_enc.ub == 3
+    assert res_enc.solution is None
+    assert isinstance(res_enc.peak_memory, float) and res_enc.peak_memory > 0.0
+    assert res_enc.metadata["memory_phase"] == "encode"
+    assert res_enc.metadata["error"] == "MemoryError: encode"
+    assert res_enc.metadata["probes"] == []
+
+    # Pha load_clauses ở probe sau: giữ incumbent, variables/clauses, probes, peak_memory.
+    calls = {"n": 0}
+    orig_add = SatBackend.add_clauses
+
+    def oom_on_second_load(self, clauses):
+        calls["n"] += 1
+        if calls["n"] >= 2:
+            raise MemoryError("simulated load_clauses OOM")
+        return orig_add(self, clauses)
+
+    inst6 = generator.path(6)
+    with monkeypatch.context() as mp:
+        mp.setattr(SatBackend, "add_clauses", oom_on_second_load)
+        res_load = solve_sat(inst6)
+
+    assert res_load.status == "MO"
+    assert res_load.lb is not None and res_load.solution is not None
+    assert verify(inst6, res_load.solution) == res_load.lb
+    assert res_load.ub == 5
+    assert res_load.variables is not None and res_load.clauses is not None
+    assert isinstance(res_load.peak_memory, float) and res_load.peak_memory > 0.0
+    assert res_load.metadata["memory_phase"] == "load_clauses"
+    assert res_load.metadata["error"] == "MemoryError: load_clauses"
+    assert len(res_load.metadata["probes"]) >= 1

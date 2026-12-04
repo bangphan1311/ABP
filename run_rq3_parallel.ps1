@@ -27,7 +27,7 @@ function Get-RunnerArgs($row) {
         "--resume"
     )
     if ($row.method -eq "sat") {
-        $a += @("--abp-encoding", $row.abp_encoding, "--amo-encoding", $row.amo_encoding, "--sat-solver", $row.solver)
+        $a += @("--abp-encoding", $row.abp_encoding, "--amo-encoding", $row.amo_encoding, "--sat-solver", $row.solver, "--search-mode", "multi")
     }
     return $a
 }

@@ -62,3 +62,38 @@ def test_export_rejects_wrong_expected_count(tmp_path):
 
     assert result.returncode == 2
     assert "expected 2 records, found 1" in result.stderr
+
+
+def test_backfill_search_mode_only_for_sat_with_probes(tmp_path):
+    raw_dir = tmp_path / "raw"
+    sat = make_record("sat-with-probes")
+    sat["metadata"] = {"probes": [{"k": 1}]}
+    mo = make_record("sat-mo", status="MO")
+    mo["metadata"] = {}
+    cp = make_record("cp-no-probes", method="cplex_cp")
+    write_raw(raw_dir, [sat, mo, cp])
+
+    # Không bật flag: giữ nguyên null/rỗng.
+    no_flag = subprocess.run(
+        [sys.executable, SCRIPT, "--raw-dir", str(raw_dir),
+         "--output", str(tmp_path / "runs_no_flag.csv")],
+        capture_output=True, text=True,
+    )
+    assert no_flag.returncode == 0, no_flag.stderr
+    with (tmp_path / "runs_no_flag.csv").open(encoding="utf-8-sig", newline="") as f:
+        by_id_no_flag = {r["run_id"]: r for r in csv.DictReader(f)}
+    assert by_id_no_flag["sat-with-probes"]["search_mode"] == ""
+
+    # Bật --backfill-search-mode multi: chỉ điền cho SAT có probes.
+    result = subprocess.run(
+        [sys.executable, SCRIPT, "--raw-dir", str(raw_dir),
+         "--output", str(tmp_path / "runs.csv"), "--backfill-search-mode", "multi"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "rows=1" in result.stderr
+    with (tmp_path / "runs.csv").open(encoding="utf-8-sig", newline="") as f:
+        by_id = {r["run_id"]: r for r in csv.DictReader(f)}
+    assert by_id["sat-with-probes"]["search_mode"] == "multi"
+    assert by_id["sat-mo"]["search_mode"] == ""
+    assert by_id["cp-no-probes"]["search_mode"] == ""

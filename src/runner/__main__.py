@@ -81,9 +81,16 @@ def main() -> int:
                    help="Chỉ báo cáo run_id/budget/resume; không chạy solver.")
     a = p.parse_args()
 
+    search_mode = a.search_mode
+    if search_mode is None and a.method == "sat":
+        # solve_sat luôn chạy multi-run K search; record phải ghi đúng mode.
+        from src.sat.solve import DEFAULT_SEARCH_MODE
+
+        search_mode = DEFAULT_SEARCH_MODE
+
     config = Config(
         method=a.method, abp_encoding=a.abp_encoding, amo_encoding=a.amo_encoding,
-        sat_solver=a.sat_solver, search_mode=a.search_mode, seed=a.seed,
+        sat_solver=a.sat_solver, search_mode=search_mode, seed=a.seed,
         time_limit=a.time_limit, memory_limit=a.memory_limit,
     )
     if a.dry_run:
