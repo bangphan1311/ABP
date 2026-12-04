@@ -29,11 +29,34 @@ def load_records(raw_dir: Path) -> list[dict]:
     return rows
 
 
+def backfill_search_mode(rows: list[dict], mode: str) -> int:
+    """Điền search_mode cho record sat thiếu field; không đổi run_id hay file raw.
+
+    Chỉ điền khi record có metadata.probes, tức multi-run K search đã thật sự chạy.
+    Record MO không có probes thì để nguyên: không đủ bằng chứng để suy ra mode.
+    """
+    filled = 0
+    for row in rows:
+        if (
+            row["method"] == "sat"
+            and not row["search_mode"]
+            and (row.get("metadata") or {}).get("probes")
+        ):
+            row["search_mode"] = mode
+            filled += 1
+    return filled
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw-dir", type=Path, default=ROOT / "results/rq3_official")
     p.add_argument("--output", type=Path, default=ROOT / "results/runs.csv")
     p.add_argument("--expected-runs", type=int)
+    p.add_argument(
+        "--backfill-search-mode", choices=("multi",),
+        help="Điền search_mode cho record sat thiếu field; provenance: "
+             "docs/p2/rq3-data-defects-patch.md",
+    )
     a = p.parse_args()
 
     try:
@@ -43,6 +66,13 @@ def main() -> int:
     except (OSError, json.JSONDecodeError, ValueError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
+
+    if a.backfill_search_mode:
+        filled = backfill_search_mode(rows, a.backfill_search_mode)
+        print(
+            f"# backfill search_mode={a.backfill_search_mode} rows={filled}",
+            file=sys.stderr,
+        )
 
     rows.sort(key=lambda r: (r["instance"], r["method"]))
     a.output.parent.mkdir(parents=True, exist_ok=True)

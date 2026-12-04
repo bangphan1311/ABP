@@ -235,6 +235,7 @@ def solve_sat(
     peak_ws = working_set_mb()  # mốc chụp đầu tiên: trước khi giải
     error: str | None = None
     timed_out = False
+    memory_phase: str | None = None
 
     while lo + 1 < hi:
         k = lo + 1  # cận dưới: ngưỡng nhỏ nhất chưa bị bác
@@ -246,6 +247,11 @@ def solve_sat(
             )
         except BackendError as exc:  # lỗi backend/giấy phép -> ERR
             error = str(exc)
+            break
+        except MemoryError as exc:  # hết bộ nhớ -> MO, giữ bằng chứng đã có
+            memory_phase = getattr(exc, "phase", "unknown")
+            peak_ws = max(peak_ws, getattr(exc, "ws_mb", 0.0), _ws_mb_safe())
+            error = f"MemoryError: {memory_phase}"
             break
 
         t_encode += probe_encode
@@ -305,7 +311,8 @@ def solve_sat(
     t_total = perf_counter() - start
 
     status, lb, ub_out, gap, verified = summarise_result(
-        instance, lo, hi, best_solution, timed_out, error is not None
+        instance, lo, hi, best_solution, timed_out, error is not None,
+        memory_exhausted=memory_phase is not None,
     )
 
     # Nghiệm phải khớp bằng chứng của vòng dò K, nếu không là lỗi encoding.
@@ -326,7 +333,7 @@ def solve_sat(
             "trạng thái bất khả (K=1 luôn SAT khi đồ thị có cạnh)."
         )
 
-    if error is not None:
+    if error is not None and status != "MO":
         status, lb, ub_out, gap = "ERR", None, None, None
 
     metadata: dict[str, object] = {
@@ -340,6 +347,8 @@ def solve_sat(
         "unsat_source": unsat_source,
         "abp_encoding_stats": dict(best_cnf.stats) if best_cnf else None,
     }
+    if memory_phase is not None:
+        metadata["memory_phase"] = memory_phase
     if error is not None:
         metadata["error"] = error
 
@@ -353,8 +362,8 @@ def solve_sat(
         t_total=t_total,
         variables=last_cnf.n_vars if last_cnf else None,
         clauses=len(last_cnf.clauses) if last_cnf else None,
-        peak_memory=None if error is not None else peak_ws,  # max các mốc chụp, MB
-        solution=best_solution if status in ("OPT", "FEAS") else None,
+        peak_memory=peak_ws if status != "ERR" else None,  # max các mốc chụp, MB
+        solution=best_solution if status in ("OPT", "FEAS", "MO") else None,
         metadata=metadata,
     )
 
@@ -383,6 +392,23 @@ def solve_decision(
         instance, k, abp_encoding, amo_encoding, solver_name, cfg.time_limit
     )
     return status, solution
+
+
+class MemoryExhausted(MemoryError):
+    """MemoryError kèm pha và working set tại điểm hỏng (bằng chứng cho record MO)."""
+
+    def __init__(self, phase: str, ws_mb: float) -> None:
+        super().__init__(phase)
+        self.phase = phase
+        self.ws_mb = ws_mb
+
+
+def _ws_mb_safe() -> float:
+    """Working set hiện tại; lỗi đo không được che lỗi gốc."""
+    try:
+        return working_set_mb()
+    except MemoryError:
+        return 0.0
 
 
 def _probe(
@@ -414,15 +440,21 @@ def _probe(
         return "UNKNOWN", None, None, 0.0, 0.0, working_set_mb()
 
     t0 = perf_counter()
-    if abp_encoding == "order":
-        cnf = order.build_cnf(instance, k, amo_encoding=amo_encoding)
-    else:
-        cnf = build_cnf(instance, k, amo_encoding=amo_encoding)
+    try:
+        if abp_encoding == "order":
+            cnf = order.build_cnf(instance, k, amo_encoding=amo_encoding)
+        else:
+            cnf = build_cnf(instance, k, amo_encoding=amo_encoding)
+    except MemoryError:
+        raise MemoryExhausted("encode", _ws_mb_safe()) from None
     t_encode = perf_counter() - t0
 
     backend = SatBackend(solver_name)
     try:
-        backend.add_clauses(cnf.clauses)
+        try:
+            backend.add_clauses(cnf.clauses)
+        except MemoryError:
+            raise MemoryExhausted("load_clauses", _ws_mb_safe()) from None
         ws_peak = working_set_mb()  # mốc: trước solve (đã nạp clause, solver còn sống)
         remaining = None if time_limit is None else time_limit - (perf_counter() - t0)
         t1 = perf_counter()
@@ -445,8 +477,17 @@ def summarise_result(
     best_solution: dict[int, int] | None,
     timed_out: bool,
     has_error: bool,
+    memory_exhausted: bool = False,
 ) -> tuple[str, int | None, int | None, float | None, int | None]:
     """Chuyển trạng thái tìm kiếm thành ``(status, lb, ub, gap, giá trị verify)``."""
+    if memory_exhausted:
+        # MO: lỗi tài nguyên, không phải kết luận tìm kiếm. Giữ incumbent đã verify
+        # (nếu có) làm bằng chứng; không tuyên bố OPT.
+        if best_solution is None:
+            return "MO", None, hi - 1, None, None
+        value = verify(instance, best_solution)
+        return "MO", value, hi - 1, None, value
+
     if has_error:
         return "ERR", None, None, None, None
 

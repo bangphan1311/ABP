@@ -26,7 +26,7 @@ Import-Csv "results/official-plan.csv" | ForEach-Object {
         "--resume"
     )
     if ($_.method -eq "sat") {
-        $runnerArgs += @("--abp-encoding", $_.abp_encoding, "--amo-encoding", $_.amo_encoding, "--sat-solver", $_.solver)
+        $runnerArgs += @("--abp-encoding", $_.abp_encoding, "--amo-encoding", $_.amo_encoding, "--sat-solver", $_.solver, "--search-mode", "multi")
     }
     .venv\Scripts\python.exe @runnerArgs
 }

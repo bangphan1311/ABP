@@ -140,6 +140,8 @@ def test_os_memory_limit_returns_mo_when_worker_exceeds_cap(path4, tmp_path):
     assert rec["status"] == "MO", rec
     assert rec["memory_limit"] == 0.125
     assert rec["error"] == "MemoryError"
+    assert rec["peak_memory"] is not None
+    assert rec["metadata"]["memory_phase"] == "unknown"
 
 # --- dry-run: A1–A8 ---
 
@@ -570,3 +572,63 @@ def test_cli_dry_run_dotted_path_method(path4, tmp_path):
     assert r.stderr == ""
     assert len(r.stdout.splitlines()) == 5
     assert out.exists() is False
+
+
+def test_recheck_mo_propagates_error_and_verifies_incumbent(path4):
+    from src.common.models import Result
+
+    instance = read_instance(path4)
+    cfg = Config(method="sat", abp_encoding="order", amo_encoding="pairwise", sat_solver="glucose4")
+    valid_sol = {0: 2, 1: 4, 2: 1, 3: 3}
+    mo_res = Result(
+        status="MO",
+        lb=2,
+        ub=3,
+        gap=None,
+        t_encode=0.01,
+        t_solve=0.02,
+        t_total=0.03,
+        variables=12,
+        clauses=62,
+        peak_memory=128.5,
+        solution=valid_sol,
+        metadata={"error": "MemoryError: load_clauses", "memory_phase": "load_clauses"},
+    )
+    rec = runner_mod._recheck(instance, cfg, mo_res, wall=0.05)
+    assert rec["status"] == "MO"
+    assert rec["error"] == "MemoryError: load_clauses"
+    assert rec["peak_memory"] == 128.5
+    assert rec["lb"] == 2
+    assert rec["solution"] == {"0": 2, "1": 4, "2": 1, "3": 3}
+    assert rec["metadata"]["memory_phase"] == "load_clauses"
+
+    tampered = Result(
+        status="MO",
+        lb=99,
+        ub=99,
+        peak_memory=128.5,
+        solution=valid_sol,
+        metadata={"error": "MemoryError: load_clauses"},
+    )
+    err_rec = runner_mod._recheck(instance, cfg, tampered, wall=0.05)
+    assert err_rec["status"] == "ERR"
+    assert "khác objective" in err_rec["error"]
+
+
+def test_cli_dry_run_sat_defaults_search_mode_to_multi(path4, tmp_path):
+    out = tmp_path / "raw"
+    r = _run_cli([
+        "--instance", str(path4),
+        "--method", "sat",
+        "--abp-encoding", "order",
+        "--amo-encoding", "pairwise",
+        "--sat-solver", "glucose4",
+        "--out", str(out),
+        "--dry-run",
+    ])
+    assert r.returncode == 0, r.stderr
+    assert r.stderr == ""
+    lines = r.stdout.splitlines()
+    assert "__multi__" in lines[0]
+    assert "__na__sym0" not in lines[0]
+    assert "search_mode=multi" in lines[2]

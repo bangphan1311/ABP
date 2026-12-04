@@ -19,6 +19,16 @@ from src.runner.registry import resolve
 from src.sat.loader import read_instance
 
 
+def _current_ws_mb() -> float | None:
+    """Working set hiện tại (MB); import cục bộ để không kéo pysat vào mọi method."""
+    try:
+        from src.sat.solve import working_set_mb
+
+        return working_set_mb()
+    except Exception:  # đo lường là best-effort, không được che lỗi gốc
+        return None
+
+
 def main(argv: list[str]) -> int:
     instance_path, config_path, out_path = argv
     out: dict
@@ -32,7 +42,16 @@ def main(argv: list[str]) -> int:
         )
         out = {"ok": True, "result": payload}
     except MemoryError:
-        out = {"ok": True, "result": {"status": "MO"}, "note": "MemoryError"}
+        # Giữ bằng chứng tài nguyên tối thiểu thay vì record MO rỗng.
+        out = {
+            "ok": True,
+            "result": {
+                "status": "MO",
+                "peak_memory": _current_ws_mb(),
+                "metadata": {"error": "MemoryError", "memory_phase": "unknown"},
+            },
+            "note": "MemoryError",
+        }
     except Exception as exc:  # license, input hỏng, bug solver...
         out = {
             "ok": False,

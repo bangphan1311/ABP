@@ -284,8 +284,15 @@ def _to_record(
 
     raw = out["result"]
     if raw.get("status") == "MO" and "t_total" not in raw:
-        return build_record(instance, config, None, wall_time=wall,
-                            status_override="MO", error="MemoryError")
+        partial = Result(
+            status="MO",
+            peak_memory=raw.get("peak_memory"),
+            metadata=dict(raw.get("metadata") or {}),
+        )
+        return build_record(
+            instance, config, partial, wall_time=wall, status_override="MO",
+            error=out.get("note") or partial.metadata.get("error") or "MemoryError",
+        )
 
     sol = raw.get("solution")
     raw["solution"] = {int(k): v for k, v in sol.items()} if sol else None
@@ -295,7 +302,9 @@ def _to_record(
 
 def _recheck(instance, config, result: Result, wall: float) -> dict[str, Any]:
     """Verify độc lập ở runner: nghiệm sai hoặc lb không khớp -> ERR."""
-    if result.status in ("OPT", "FEAS"):
+    if result.status in ("OPT", "FEAS") or (
+        result.status == "MO" and result.solution is not None
+    ):
         if not result.solution:
             return build_record(instance, config, result, wall_time=wall,
                                 status_override="ERR",
@@ -309,5 +318,7 @@ def _recheck(instance, config, result: Result, wall: float) -> dict[str, Any]:
             return build_record(
                 instance, config, result, wall_time=wall, status_override="ERR",
                 error=f"lb={result.lb} khác objective tính lại={value}.")
-    return build_record(instance, config, result, wall_time=wall,
-                        error=result.metadata.get("error") if result.status == "ERR" else None)
+    return build_record(
+        instance, config, result, wall_time=wall,
+        error=result.metadata.get("error") if result.status in ("ERR", "MO") else None,
+    )
