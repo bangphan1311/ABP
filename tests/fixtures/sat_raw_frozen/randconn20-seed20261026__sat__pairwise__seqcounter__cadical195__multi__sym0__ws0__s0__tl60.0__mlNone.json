@@ -1,0 +1,141 @@
+{
+  "run_id": "randconn20-seed20261026__sat__pairwise__seqcounter__cadical195__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn20-seed20261026",
+  "method": "sat",
+  "abp_encoding": "pairwise",
+  "amo_encoding": "seqcounter",
+  "solver": "cadical195",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 6,
+  "ub": 6,
+  "t_encode": 0.016606200006208383,
+  "t_solve": 0.19572879998304415,
+  "t_total": 0.2471648000064306,
+  "variables": 1160,
+  "clauses": 10200,
+  "peak_memory": 25.8359375,
+  "git_tag": "v0.1-contract-113-g498331a",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:07:02+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.3836816000111867,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "pairwise",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 20,
+    "1": 2,
+    "2": 11,
+    "3": 19,
+    "4": 8,
+    "5": 4,
+    "6": 6,
+    "7": 14,
+    "8": 12,
+    "9": 5,
+    "10": 10,
+    "11": 16,
+    "12": 3,
+    "13": 15,
+    "14": 17,
+    "15": 13,
+    "16": 1,
+    "17": 9,
+    "18": 18,
+    "19": 7
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "pairwise",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.001336,
+        "t_solve": 7.2e-05,
+        "variables": 1160,
+        "clauses": 2280
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.001728,
+        "t_solve": 4.8e-05,
+        "variables": 1160,
+        "clauses": 3800
+      },
+      {
+        "k": 3,
+        "status": "SAT",
+        "b": 3,
+        "t_encode": 0.002128,
+        "t_solve": 4.8e-05,
+        "variables": 1160,
+        "clauses": 5240
+      },
+      {
+        "k": 4,
+        "status": "SAT",
+        "b": 4,
+        "t_encode": 0.002584,
+        "t_solve": 0.000433,
+        "variables": 1160,
+        "clauses": 6600
+      },
+      {
+        "k": 5,
+        "status": "SAT",
+        "b": 5,
+        "t_encode": 0.00266,
+        "t_solve": 0.00308,
+        "variables": 1160,
+        "clauses": 7880
+      },
+      {
+        "k": 6,
+        "status": "SAT",
+        "b": 6,
+        "t_encode": 0.002999,
+        "t_solve": 0.009915,
+        "variables": 1160,
+        "clauses": 9080
+      },
+      {
+        "k": 7,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.00317,
+        "t_solve": 0.182133,
+        "variables": 1160,
+        "clauses": 10200
+      }
+    ],
+    "k_best": 6,
+    "k_unsat": 7,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 1140,
+      "permutation": 1140,
+      "distance": 6800
+    }
+  }
+}

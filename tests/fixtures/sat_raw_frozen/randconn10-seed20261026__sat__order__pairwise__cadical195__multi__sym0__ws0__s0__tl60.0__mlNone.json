@@ -1,0 +1,95 @@
+{
+  "run_id": "randconn10-seed20261026__sat__order__pairwise__cadical195__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn10-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "pairwise",
+  "solver": "cadical195",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 2,
+  "ub": 2,
+  "t_encode": 0.0014709999959450215,
+  "t_solve": 0.0006519000016851351,
+  "t_total": 0.005198600003495812,
+  "variables": 90,
+  "clauses": 1210,
+  "peak_memory": 21.68359375,
+  "git_tag": "v0.1-contract-113-g498331a",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:07:00+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.12287839999771677,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "cadical195",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 7,
+    "1": 9,
+    "2": 10,
+    "3": 8,
+    "4": 4,
+    "5": 6,
+    "6": 2,
+    "7": 5,
+    "8": 3,
+    "9": 1
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "cadical195",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000354,
+        "t_solve": 3.7e-05,
+        "variables": 90,
+        "clauses": 530
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.000499,
+        "t_solve": 0.000129,
+        "variables": 90,
+        "clauses": 890
+      },
+      {
+        "k": 3,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.000618,
+        "t_solve": 0.000486,
+        "variables": 90,
+        "clauses": 1210
+      }
+    ],
+    "k_best": 2,
+    "k_unsat": 3,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 80,
+      "permutation": 450,
+      "distance": 360
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "run_id": "randconn12-seed20261026__sat__pairwise__seqcounter__cadical195__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn12-seed20261026",
+  "method": "sat",
+  "abp_encoding": "pairwise",
+  "amo_encoding": "seqcounter",
+  "solver": "cadical195",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 3,
+  "ub": 3,
+  "t_encode": 0.0027574000123422593,
+  "t_solve": 0.005214800010435283,
+  "t_total": 0.013622700003907084,
+  "variables": 408,
+  "clauses": 2232,
+  "peak_memory": 22.1796875,
+  "git_tag": "v0.1-contract-113-g498331a",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:07:00+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.1202666000026511,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "pairwise",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 12,
+    "1": 8,
+    "2": 11,
+    "3": 9,
+    "4": 10,
+    "5": 3,
+    "6": 4,
+    "7": 5,
+    "8": 7,
+    "9": 6,
+    "10": 1,
+    "11": 2
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "pairwise",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000559,
+        "t_solve": 3.8e-05,
+        "variables": 408,
+        "clauses": 792
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.000598,
+        "t_solve": 2.3e-05,
+        "variables": 408,
+        "clauses": 1320
+      },
+      {
+        "k": 3,
+        "status": "SAT",
+        "b": 3,
+        "t_encode": 0.000733,
+        "t_solve": 0.000218,
+        "variables": 408,
+        "clauses": 1800
+      },
+      {
+        "k": 4,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.000868,
+        "t_solve": 0.004935,
+        "variables": 408,
+        "clauses": 2232
+      }
+    ],
+    "k_best": 3,
+    "k_unsat": 4,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 396,
+      "permutation": 396,
+      "distance": 1008
+    }
+  }
+}

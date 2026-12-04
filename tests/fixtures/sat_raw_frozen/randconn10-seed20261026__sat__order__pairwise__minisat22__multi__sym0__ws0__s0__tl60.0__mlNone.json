@@ -1,0 +1,95 @@
+{
+  "run_id": "randconn10-seed20261026__sat__order__pairwise__minisat22__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn10-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "pairwise",
+  "solver": "minisat22",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 2,
+  "ub": 2,
+  "t_encode": 0.0015347000153269619,
+  "t_solve": 0.0010829999955603853,
+  "t_total": 0.0046476000134134665,
+  "variables": 90,
+  "clauses": 1210,
+  "peak_memory": 21.48828125,
+  "git_tag": "v0.1-contract-118-g531c8a0",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:13:43+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.1274847999884514,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "minisat22",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 4,
+    "1": 2,
+    "2": 1,
+    "3": 3,
+    "4": 7,
+    "5": 5,
+    "6": 9,
+    "7": 6,
+    "8": 8,
+    "9": 10
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "minisat22",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000413,
+        "t_solve": 0.000453,
+        "variables": 90,
+        "clauses": 530
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.0005,
+        "t_solve": 0.000148,
+        "variables": 90,
+        "clauses": 890
+      },
+      {
+        "k": 3,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.000622,
+        "t_solve": 0.000481,
+        "variables": 90,
+        "clauses": 1210
+      }
+    ],
+    "k_best": 2,
+    "k_unsat": 3,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 80,
+      "permutation": 450,
+      "distance": 360
+    }
+  }
+}

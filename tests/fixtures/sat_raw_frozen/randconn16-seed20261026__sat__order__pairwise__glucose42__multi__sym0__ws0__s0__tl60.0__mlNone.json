@@ -1,0 +1,119 @@
+{
+  "run_id": "randconn16-seed20261026__sat__order__pairwise__glucose42__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn16-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "pairwise",
+  "solver": "glucose42",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 4,
+  "ub": 4,
+  "t_encode": 0.010551600003964268,
+  "t_solve": 0.004185500030871481,
+  "t_total": 0.028516099991975352,
+  "variables": 240,
+  "clauses": 5600,
+  "peak_memory": 23.7578125,
+  "git_tag": "v0.1-contract-118-g531c8a0",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:13:44+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.14482060000591446,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "glucose42",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 11,
+    "1": 14,
+    "2": 5,
+    "3": 15,
+    "4": 4,
+    "5": 1,
+    "6": 3,
+    "7": 9,
+    "8": 2,
+    "9": 7,
+    "10": 6,
+    "11": 10,
+    "12": 13,
+    "13": 8,
+    "14": 12,
+    "15": 16
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "glucose42",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.00114,
+        "t_solve": 0.000516,
+        "variables": 240,
+        "clauses": 2144
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.001629,
+        "t_solve": 0.000255,
+        "variables": 240,
+        "clauses": 3104
+      },
+      {
+        "k": 3,
+        "status": "SAT",
+        "b": 3,
+        "t_encode": 0.002432,
+        "t_solve": 0.000208,
+        "variables": 240,
+        "clauses": 4000
+      },
+      {
+        "k": 4,
+        "status": "SAT",
+        "b": 4,
+        "t_encode": 0.002495,
+        "t_solve": 0.000415,
+        "variables": 240,
+        "clauses": 4832
+      },
+      {
+        "k": 5,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.002856,
+        "t_solve": 0.002793,
+        "variables": 240,
+        "clauses": 5600
+      }
+    ],
+    "k_best": 4,
+    "k_unsat": 5,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 224,
+      "permutation": 1920,
+      "distance": 2688
+    }
+  }
+}

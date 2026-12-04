@@ -1,0 +1,84 @@
+{
+  "run_id": "randconn8-seed20261026__sat__order__pairwise__glucose4__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn8-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "pairwise",
+  "solver": "glucose4",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 1,
+  "ub": 1,
+  "t_encode": 0.0005029999883845448,
+  "t_solve": 0.001252400004887022,
+  "t_total": 0.0025597999920137227,
+  "variables": 56,
+  "clauses": 496,
+  "peak_memory": 21.34375,
+  "git_tag": "v0.1-contract-118-g531c8a0",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:13:50+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.11456610000459477,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "glucose4",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 7,
+    "7": 8
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "pairwise",
+    "sat_solver": "glucose4",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000216,
+        "t_solve": 0.000452,
+        "variables": 56,
+        "clauses": 272
+      },
+      {
+        "k": 2,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.000287,
+        "t_solve": 0.000801,
+        "variables": 56,
+        "clauses": 496
+      }
+    ],
+    "k_best": 1,
+    "k_unsat": 2,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 48,
+      "permutation": 224,
+      "distance": 0
+    }
+  }
+}

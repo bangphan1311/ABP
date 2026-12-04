@@ -1,0 +1,95 @@
+{
+  "run_id": "randconn10-seed20261026__sat__order__seqcounter__cadical195__multi__sym0__ws0__s0__tl60.0__mlNone",
+  "instance": "randconn10-seed20261026",
+  "method": "sat",
+  "abp_encoding": "order",
+  "amo_encoding": "seqcounter",
+  "solver": "cadical195",
+  "search_mode": "multi",
+  "status": "OPT",
+  "lb": 2,
+  "ub": 2,
+  "t_encode": 0.001442899985704571,
+  "t_solve": 0.00063189999491442,
+  "t_total": 0.005044000005000271,
+  "variables": 90,
+  "clauses": 1210,
+  "peak_memory": 21.734375,
+  "git_tag": "v0.1-contract-113-g498331a",
+  "host": "DESKTOP-K0QBAQP",
+  "timestamp": "2026-10-26T11:07:00+00:00",
+  "symmetry": false,
+  "warm_start": false,
+  "seed": 0,
+  "time_limit": 60.0,
+  "memory_limit": null,
+  "wall_time": 0.12152380000043195,
+  "error": null,
+  "config": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "search_mode": "multi",
+    "symmetry": false,
+    "warm_start": false,
+    "seed": 0,
+    "time_limit": 60.0,
+    "memory_limit": null
+  },
+  "solution": {
+    "0": 7,
+    "1": 9,
+    "2": 10,
+    "3": 8,
+    "4": 4,
+    "5": 6,
+    "6": 2,
+    "7": 5,
+    "8": 3,
+    "9": 1
+  },
+  "metadata": {
+    "method": "sat",
+    "abp_encoding": "order",
+    "amo_encoding": "seqcounter",
+    "sat_solver": "cadical195",
+    "probes": [
+      {
+        "k": 1,
+        "status": "SAT",
+        "b": 1,
+        "t_encode": 0.000342,
+        "t_solve": 3.8e-05,
+        "variables": 90,
+        "clauses": 530
+      },
+      {
+        "k": 2,
+        "status": "SAT",
+        "b": 2,
+        "t_encode": 0.000486,
+        "t_solve": 0.000133,
+        "variables": 90,
+        "clauses": 890
+      },
+      {
+        "k": 3,
+        "status": "UNSAT",
+        "b": null,
+        "t_encode": 0.000614,
+        "t_solve": 0.000461,
+        "variables": 90,
+        "clauses": 1210
+      }
+    ],
+    "k_best": 2,
+    "k_unsat": 3,
+    "unsat_source": "solver",
+    "abp_encoding_stats": {
+      "assignment": 80,
+      "permutation": 450,
+      "distance": 360
+    }
+  }
+}
