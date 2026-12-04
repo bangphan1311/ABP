@@ -8,6 +8,3 @@ BTL #2 – Các vấn đề hiện đại KHMT.
 - `src/exact/` – Gurobi, CPLEX MIP, CPLEX CP, CP-SAT (P1)
 - `src/runner/` – Runner và validation (P3)
 - `benchmark/`, `experiments/`, `results/`, `visualization/`, `paper/`, `docs/`, `tests/`
-
-## Quy tắc git
-`main` là branch ổn định. Mỗi người làm trên feature branch và merge qua PR (ít nhất 1 review).
